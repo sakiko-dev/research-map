@@ -1,0 +1,74 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Research Map v6 PC解析＋Renderスマホ閲覧版</title>
+<link rel="manifest" href="/static/manifest.json">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div><b>Research Map v6 PC解析＋Renderスマホ閲覧版</b><span> PDFをまとめて入れて自動整理</span></div>
+  <div class="bar">
+    <label class="btn primary">📁 論文フォルダを選ぶ
+      <input id="folderInput" type="file" accept=".pdf,application/pdf" multiple webkitdirectory hidden>
+    </label>
+    <label class="btn">📄 PDFを選ぶ
+      <input id="fileInput" type="file" accept=".pdf,application/pdf" multiple hidden>
+    </label>
+    <button id="analyzeBtn">✨ 無料解析</button><button id="aiAllBtn" class="primary">🖥️ 無料ローカルAIで整理</button>
+    <button id="arrangeBtn">🧭 自動整理</button><button id="urlBtn">🔗 DOI/URL取得</button>
+    <button id="repairTitlesBtn">📝 PDF原題を再取得</button> <button id="addNoteBtn">🟨 付箋</button> <button id="addShapeBtn">◇ 図形</button><input id="search" placeholder="検索">
+  </div>
+</header><div id="syncTools" style="padding:8px 14px;background:#f5f7fa;border-bottom:1px solid #ddd;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<button id="exportRenderBtn" type="button">📦 スマホ閲覧用データを書き出す</button>
+<label style="display:inline-flex;align-items:center;gap:6px">Render側で読み込み
+<input id="importRenderFile" type="file" accept=".zip"></label>
+<button id="importRenderBtn" type="button">📥 読み込む</button>
+<span style="font-size:12px;color:#666">PCでAI解析 → ZIP書き出し → Renderで読み込み</span>
+</div>
+
+<div id="status">PDFをフォルダごと選ぶと、キーワード・要約・論文同士の類似関係を自動生成します。</div>
+
+<main id="viewport">
+  <div id="board">
+    <svg id="wires"></svg>
+    <div id="cards"></div>
+  </div>
+</main>
+
+<footer>
+  <span>黄色＝論文　線＝内容が近い論文</span>
+  <a href="/api/export">バックアップを書き出す</a>
+</footer>
+
+<dialog id="editor">
+<form method="dialog" id="editorForm">
+<div class="head"><b>論文カード</b><button type="button" id="closeBtn">×</button></div>
+<input id="editId" type="hidden">
+<label>表示タイトル（マップ上の名前・編集可）<input id="titleInput"></label>
+<label>英語原題（文献情報・編集可）<input id="titleEnInput"></label>
+
+<label>著者<input id="authorsInput"></label>
+<label>発行年<input id="yearInput"></label>
+<label>自動要約（日本語）<textarea id="summaryInput" rows="7"></textarea></label>
+<label>分類タグ<input id="tagsInput"></label>
+<label>研究目的<textarea id="purposeInput" rows="3"></textarea></label>
+<label>方法・条件<textarea id="methodsInput" rows="4"></textarea></label>
+<label>主な結果<textarea id="resultsInput" rows="4"></textarea></label>
+<label>結論<textarea id="conclusionInput" rows="3"></textarea></label>
+<label>研究マップ上の関係<textarea id="relationInput" rows="3"></textarea></label>
+<label>自分のメモ<textarea id="detailsInput" rows="5"></textarea></label>
+<div id="aiState" class="aiState"></div>
+<button type="button" id="aiOneBtn">🖥️ この論文を無料AI解析</button>
+<label>URL / DOI<input id="urlInput"></label><a id="openPaper" href="#" target="_blank" rel="noopener">論文ページを開く ↗</a>
+<div class="row"><label>カード色<input id="cardColor" type="color" value="#fff1a8"></label>
+<label>図形<select id="cardShape"><option value="rounded">角丸</option><option value="rect">四角</option><option value="ellipse">楕円</option><option value="diamond">ひし形</option><option value="sticky">付箋</option></select></label></div>
+<div class="actions"><button type="button" id="saveAllFieldsBtn">💾 10項目を保存</button><button type="button" id="deleteBtn" class="danger">削除</button><button type="submit" class="primary">保存</button></div>
+</form>
+</dialog>
+
+<script src="/static/app.js?v=6.0"></script>
+</body></html>
