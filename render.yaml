@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: research-map-viewer
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: OLLAMA_URL
+        value: http://127.0.0.1:11434/api/generate
